@@ -80,8 +80,12 @@ h1{font-family:var(--f-brush);font-weight:700;font-size:clamp(26px,6.5vw,42px);l
 .slides{position:relative;width:100%;flex:1;min-height:0}
 .slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:opacity .8s ease;pointer-events:none;text-decoration:none}
 .slide.on{opacity:1;pointer-events:auto}
-.slide img{max-width:88%;max-height:100%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(80,60,40,.18))}
-.slide .ph{width:80%;height:80%;border-radius:12px;font-size:13px}
+.card{height:100%;aspect-ratio:3/4;max-width:92%;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(60,45,30,.22)}
+.card .thumb{flex:1;aspect-ratio:auto;min-height:0}
+.card .thumb img{width:84%;height:84%;object-fit:contain}
+.card .badge{font-size:11px;left:6px;top:6px;padding:1px 7px}
+.card .meta{padding:6px 9px 8px}
+.card .ttl{font-size:12px;line-height:1.4;text-align:start}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(34,54,92,.25)}
 .dots i.on{background:var(--navy)}
@@ -121,12 +125,12 @@ const IMG = {spring:"season-spring.webp",summer:"season-summer.webp",autumn:"sea
 
 // 季節ごとの作品(LINE STOREの番号)。年賀状は「年賀状」と「冬」の両方に出る
 const SEASONS = [
-  {k:"spring",  box:[21,20,63,40], items:[]},
-  {k:"summer",  box:[21,20,63,40], items:[]},
-  {k:"autumn",  box:[21,20,63,40], items:["s37113243","s36620896"]},
-  {k:"winter",  box:[21,20,63,40], items:["s38456802","s38456824","s38283149","s38241147","e6b112fd69f308d618d52b171","e6ae7ee90c2685a2a91558cc0"], plusNewYear:true},
-  {k:"newyear", box:[6,22,42,42], items:[]},
-  {k:"allyear", box:[16,24,66,40], items:["s37249236","e6afec011736270622ad529ef"]}
+  {k:"spring",  box:[20,17,65,50], items:[]},
+  {k:"summer",  box:[20,17,65,50], items:[]},
+  {k:"autumn",  box:[20,17,65,50], items:["s37113243","s36620896"]},
+  {k:"winter",  box:[20,17,65,50], items:["s38456802","s38456824","s38283149","s38241147","e6b112fd69f308d618d52b171","e6ae7ee90c2685a2a91558cc0"], plusNewYear:true},
+  {k:"newyear", box:[5,20,44,50], items:[]},
+  {k:"allyear", box:[16,21,66,48], items:["s37249236","e6afec011736270622ad529ef"]}
 ];
 
 // index.htmlに無いときに使う予備の情報
@@ -195,7 +199,7 @@ function render(){
   $("board").innerHTML = `<img src="${IMG[s.k]}" alt="">
     <div class="stage" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%">
       <span class="label"><span class="nm">${esc(t.names[s.k])}</span></span>
-      ${list.length ? `<div class="slides">${list.map((x,i)=>`<a class="slide${i?"":" on"}" href="${esc(storeUrl(x))}" target="_blank" rel="noopener" data-t="${esc((st.aud==="tw"&&x.tz)||(st.aud==="en"&&x.te)||x.t)}"><img src="${esc(x.i)}" alt="" onerror="this.outerHTML='<div class=ph>'+this.parentNode.dataset.t+'</div>'"></a>`).join("")}</div>
+      ${list.length ? `<div class="slides">${list.map((x,i)=>{ const tt=(st.aud==="tw"&&x.tz)||(st.aud==="en"&&x.te)||x.t; return `<a class="slide${i?"":" on"}" href="${esc(storeUrl(x))}" target="_blank" rel="noopener" data-t="${esc(tt)}"><div class="card"><div class="thumb"><img src="${esc(x.i)}" alt="" onerror="this.outerHTML='<div class=ph>'+this.closest('.slide').dataset.t+'</div>'"><span class="badge ${x.kind}">${esc(x.kind==="e"?t.e:t.s)}</span></div><div class="meta"><div class="ttl">${esc(tt)}</div></div></div></a>`; }).join("")}</div>
         <div class="dots">${list.map((x,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>` : `<span class="label"><span class="soon">${esc(t.soon)}</span></span>`}
     </div>`;
   clearInterval(timer); slideI = 0;
