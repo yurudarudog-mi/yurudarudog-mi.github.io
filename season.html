@@ -82,7 +82,7 @@ h1{font-family:var(--f-brush);font-weight:700;font-size:clamp(26px,6.5vw,42px);l
 .slide.on{opacity:1;pointer-events:auto}
 .card{height:100%;aspect-ratio:3/4;max-width:92%;display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(60,45,30,.22)}
 .card .thumb{flex:1;aspect-ratio:auto;min-height:0}
-.card .thumb img{width:84%;height:84%;object-fit:contain}
+.card .thumb img{top:26px;left:10px;width:calc(100% - 20px);height:calc(100% - 34px)}
 .card .badge{font-size:11px;left:6px;top:6px;padding:1px 7px}
 .card .meta{padding:6px 9px 8px}
 .card .ttl{font-size:12px;line-height:1.4;text-align:start}
@@ -104,7 +104,7 @@ h1{font-family:var(--f-brush);font-weight:700;font-size:clamp(26px,6.5vw,42px);l
 .tile{display:block;background:var(--card);border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 2px 8px rgba(30,70,74,.12);transition:transform .2s}
 .tile:hover{transform:translateY(-2px)}
 .thumb{position:relative;aspect-ratio:1;background:#F6F1EC;display:grid;place-items:center}
-.thumb img{width:86%;height:86%;object-fit:contain}
+.thumb img{position:absolute;top:30px;left:12px;width:calc(100% - 24px);height:calc(100% - 42px);object-fit:contain;object-position:center}
 .ph{width:100%;height:100%;display:grid;place-items:center;padding:14px;text-align:center;font-family:var(--f-brush);font-size:14px;color:#8a7a6c;background:linear-gradient(160deg,#FBF6EF,#EFE6DB)}
 .badge{position:absolute;left:8px;top:8px;font-size:12px;padding:2px 8px;border-radius:999px;background:#E3F1F2;color:var(--deep)}
 .badge.e{background:#F3EAF7;color:#7A4F8C}
