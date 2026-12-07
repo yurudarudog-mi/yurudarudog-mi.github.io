@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="ja">
 <head>
@@ -177,6 +176,21 @@ footer a.ga{font-size:10px;font-weight:400;color:#B8AEAF;text-decoration:none;te
     </nav>
   </section>
 
+  <style>
+  .seasonlink{display:flex;align-items:center;gap:14px;max-width:560px;margin:8px auto 0;padding:5px 16px 5px 8px;background:rgba(255,255,255,.78);border-radius:18px;text-decoration:none;color:#22365C;box-shadow:0 3px 10px rgba(34,54,92,.14);transition:transform .2s}
+  .seasonlink:hover{transform:translateY(-2px)}
+  .seasonlink img{width:40px;height:auto;flex:none;filter:drop-shadow(0 3px 4px rgba(34,54,92,.2))}
+  .seasonlink .st{flex:1;min-width:0}
+  .seasonlink b{display:block;font-family:"Kaisei Decol","LXGW WenKai TC",serif;font-size:18px;line-height:1.2}
+  .seasonlink small{display:block;font-size:12.5px;color:#4A5D82;margin-top:2px}
+  .seasonlink .ar{font-size:22px;flex:none}
+  </style>
+  <a class="seasonlink" id="seasonLink" href="season.html" data-ga="season" data-pos="top">
+    <img id="seasonImg" src="season-winter.webp" alt="" onerror="this.style.display='none'">
+    <span class="st"><b id="seasonTtl">季節別ゆるだる世界</b></span>
+    <span class="ar" aria-hidden="true">›</span>
+  </a>
+
   <section class="newsec" aria-labelledby="newTitle">
     <div class="newhead"><h2 id="newTitle">NEW</h2><span id="newSub"></span></div>
     <div class="newrow" id="newrow"></div>
@@ -336,7 +350,19 @@ function renderNew(){
   $("newSub").textContent = t.newSub;
   $("newrow").innerHTML = items.map(x => tileHTML(x, t)).join("");
 }
-const render = () => { renderControls(); renderNew(); renderGrid(); };
+// 季節ページへのリンク(言語と今の季節に合わせる)
+const SEASON_TXT = {
+  jp:["季節別ゆるだる世界"],
+  tw:["依季節逛悠懶世界"],
+  en:["Yurudaru World by Season"]
+};
+function renderSeasonLink(){
+  const s = SEASON_TXT[st.aud] || SEASON_TXT.jp, m = new Date().getMonth()+1;
+  const k = (m<=2||m===12) ? "winter" : m<=5 ? "spring" : m<=8 ? "summer" : "autumn";
+  $("seasonTtl").textContent = s[0];
+  $("seasonImg").src = "season-" + k + ".webp";
+}
+const render = () => { renderControls(); renderSeasonLink(); renderNew(); renderGrid(); };
 
 document.querySelector(".aud").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -366,4 +392,3 @@ document.addEventListener("click", e => {
 </body>
 </html>
 
-</body></html>
