@@ -2,21 +2,6 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-W7M4JVDYVW"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-W7M4JVDYVW');
-</script>
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
-<meta name="description" content="Yurudaru Dog(ゆるだる犬)の季節のLINEスタンプ・絵文字。春・夏・秋・冬・年賀状・一年中で探せます">
-<meta property="og:type" content="website">
-<meta property="og:title" content="季節のゆるだる世界">
-<meta property="og:url" content="https://yurudarudog-mi.github.io/season.html">
-<meta property="og:image" content="https://yurudarudog-mi.github.io/ogp.jpeg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>季節のゆるだる世界｜mi ✿ ゆるだるの世界</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -129,12 +114,13 @@ const SEASONS = [
   {k:"summer",  box:[20,17,65,50], items:[]},
   {k:"autumn",  box:[20,17,65,50], items:["s37113243","s36620896"]},
   {k:"winter",  box:[20,17,65,50], items:["s38456802","s38456824","s38283149","s38241147","e6b112fd69f308d618d52b171","e6ae7ee90c2685a2a91558cc0"], plusNewYear:true},
-  {k:"newyear", box:[5,20,44,50], items:[]},
+  {k:"newyear", box:[5,20,44,50], items:["s37817639"]},
   {k:"allyear", box:[16,21,66,48], items:["s37249236","e6afec011736270622ad529ef"]}
 ];
 
 // index.htmlに無いときに使う予備の情報
 const FALLBACK = {
+  "s37817639":{t:"ゆるだる羊の可愛いメッセージスタンプ",a:"jp"},
   "s37249236":{t:"【便利】大人なずっと使えるお祝いセット",a:"jp"},
   "e6afec011736270622ad529ef":{t:"大人の四季挨拶レジン✴︎スタンプ絵文字",a:"all"},
   "s37113243":{t:"動く・ゆるだる犬の英語と文字なしの世界",a:"nt"},
@@ -228,7 +214,7 @@ render();
 
 // 総合サイトのindex.htmlから作品データを読む(タイトルの台湾華語・英語・画像)
 fetch("index.html").then(r => r.ok ? r.text() : "").then(html => {
-  const m = html.match(/DATA\s*=\s*(\[[\s\S]*?\]);\s*<\/script>/);
+  const m = html.match(/const DATA\s*=\s*(\[[\s\S]*?\]);/);
   if (!m) return;
   JSON.parse(m[1]).forEach(x => { const k = keyOf(x.u); if (k) INDEX[k] = x; });
   render();
