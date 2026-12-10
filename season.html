@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -114,12 +115,13 @@ const SEASONS = [
   {k:"summer",  box:[20,17,65,50], items:[]},
   {k:"autumn",  box:[20,17,65,50], items:["s37113243","s36620896"]},
   {k:"winter",  box:[20,17,65,50], items:["s38456802","s38456824","s38283149","s38241147","e6b112fd69f308d618d52b171","e6ae7ee90c2685a2a91558cc0"], plusNewYear:true},
-  {k:"newyear", box:[5,20,44,50], items:["s37817639"]},
+  {k:"newyear", box:[5,20,44,50], items:["s37733836","s37817639"]},
   {k:"allyear", box:[16,21,66,48], items:["s37249236","e6afec011736270622ad529ef"]}
 ];
 
 // index.htmlに無いときに使う予備の情報
 const FALLBACK = {
+  "s37733836":{t:"【年末年始】大人敬語の水彩年賀状",a:"jp"},
   "s37817639":{t:"ゆるだる羊の可愛いメッセージスタンプ",a:"jp"},
   "s37249236":{t:"【便利】大人なずっと使えるお祝いセット",a:"jp"},
   "e6afec011736270622ad529ef":{t:"大人の四季挨拶レジン✴︎スタンプ絵文字",a:"all"},
@@ -223,3 +225,5 @@ fetch("index.html").then(r => r.ok ? r.text() : "").then(html => {
 </script>
 </body>
 </html>
+
+</body></html>
