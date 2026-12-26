@@ -41,20 +41,22 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 #big.s{display:flex}
 #big img{height:min(76dvh,calc(84vw/.565),660px);border-radius:12px;box-shadow:0 8px 30px #0006}
 #big strong{font-weight:400;font-size:26px;line-height:1.2}
-#end{position:fixed;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px;padding:18px 10px;overflow:hidden auto;background:#e3b04b center/auto 100%;--w:min(41vw,270px,calc((100dvh - 395px)*.565))}
+#end{position:fixed;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:space-evenly;gap:8px;padding:12px 10px;overflow:hidden auto;background:center/100% 100%;--ink:#fff6e2;--glow:0 2px 6px #6a1a10,0 0 14px #8d2517;--frame:#e3b75c;--tag:#e9c069;--tagink:#5b1d12;--site:#7a2117;--w:min(30vw,190px,20vh);--g:2vw;color:var(--ink)}
+#end.midori{--ink:#43392f;--glow:0 0 8px #f6f6e2,0 0 8px #f6f6e2,0 0 16px #f6f6e2;--frame:#fbf4e4;--tag:#b4493a;--tagink:#fff8ea;--site:#66704a;--w:min(29.5vw,180px,19vh);--g:3vw}
 #end.s{display:flex}
-#end h2{margin:0;font-weight:400;text-align:center;line-height:1.15;font-size:clamp(38px,12vw,64px);-webkit-text-stroke:.8px;text-shadow:0 0 8px #fdf3d8,0 0 8px #fdf3d8,0 0 16px #fdf3d8}
-#shop{display:flex;align-items:center;justify-content:center;gap:12px;width:100%}
-#shop img{display:block;width:100%;aspect-ratio:.565;border:3px solid var(--paper);border-radius:10px;background:var(--paper);box-shadow:0 3px 10px #6b4a1077}
-#shop>*{animation:in .5s both}
-#buy{flex:none;width:var(--w);color:inherit;text-decoration:none}
-.soon{flex:none;position:relative;width:calc(var(--w)*.57);animation-delay:.25s!important}
-.soon img{object-fit:cover}
-.soon b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:400;font-size:calc(var(--w)*.165);line-height:1.3;-webkit-text-stroke:.5px;text-shadow:0 0 6px #fff9ea,0 0 6px #fff9ea,0 0 10px #fff9ea,0 0 10px #fff9ea}
-#lead{display:block;text-align:center;text-decoration:none;font-size:clamp(20px,6vw,28px);padding:11px 24px;min-height:52px;box-shadow:0 3px 8px #6b4a1077}
+#end h2{margin:0;font-weight:400;text-align:center;line-height:1.13;font-size:min(13vw,8vh,64px);-webkit-text-stroke:.8px;text-shadow:var(--glow)}
+#lead{font-size:min(7.2vw,4.4vh,34px);line-height:1.2;text-align:center;-webkit-text-stroke:.5px;text-shadow:var(--glow);white-space:nowrap}
+#lead svg{display:block;margin:6px auto 0;height:min(3.4vh,26px);fill:var(--tag)}
+#shop{display:flex;justify-content:center;gap:min(var(--g),18px)}
+.k{width:var(--w);display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;animation:in .5s both}
+.k:nth-child(2){animation-delay:.12s}.k:nth-child(3){animation-delay:.24s}
+.k img{display:block;width:100%;aspect-ratio:.56;object-fit:fill;border-radius:9px;border:3px solid var(--frame);background:var(--paper);box-shadow:0 4px 12px #0005}
+.k b{font-weight:400;font-size:min(5.6vw,3.4vh,28px);line-height:1;margin-top:9px;padding:8px 0;width:88%;text-align:center;border-radius:99px;background:var(--tag);color:var(--tagink);-webkit-text-stroke:.4px;box-shadow:0 2px 6px #0004}
+.midori .k:nth-child(1){translate:0 16px;rotate:-3deg}.midori .k:nth-child(2){translate:0 -8px}.midori .k:nth-child(3){translate:0 16px;rotate:3deg}
 @keyframes in{from{opacity:0;transform:translateY(14px) scale(.9)}}
-#home{display:block;text-align:center;text-decoration:none;white-space:nowrap;background:#66704a;font-size:clamp(17px,4.8vw,21px);line-height:28px;padding:10px 22px;min-height:48px;box-shadow:0 3px 8px #6b4a1077}
-#again{background:var(--paper);color:var(--ink);font-size:20px;padding:9px 28px;min-height:48px;box-shadow:0 3px 8px #6b4a1077}
+#btns{display:flex;flex-direction:column;align-items:center;gap:11px}
+#home{display:block;text-align:center;text-decoration:none;white-space:nowrap;background:var(--site);font-size:min(5vw,24px);line-height:1.2;padding:11px 26px;min-height:46px;box-shadow:0 3px 8px #0004}
+#again{background:var(--paper);color:#43392f;font-size:min(5.6vw,27px);line-height:1.2;padding:9px 28px;min-height:46px;box-shadow:0 3px 8px #0004}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <header id="hd"><h1><small>年賀状スタンプ</small><br>神経衰弱</h1></header>
@@ -62,11 +64,7 @@ button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 <div class="bar"><span>そろった<b id="ok">0</b>/6組</span><span>めくった<b id="n">0</b>回</span><button class="go" id="re">はじめから</button></div>
 <div id="board"></div>
 </main>
-<section id="end"><h2>おめでとう<br>ございます！！</h2><div id="shop">
-<div class="soon"><img id="s1" alt=""><b><span>26日</span><span>（土）</span><span>発売</span></b></div>
-<a id="buy" class="link"><img id="s2" alt="【年末年始】大人敬語の水彩年賀状"></a>
-<div class="soon"><img id="s3" alt=""><b><span>26日</span><span>（土）</span><span>発売</span></b></div>
-</div><a id="lead" class="go link">販売中のスタンプはこちら</a><button class="go" id="again">またplayする</button><a id="home" class="go" href="https://yurudarudog-mi.github.io/">総合サイト「ゆるだるの世界」</a></section>
+<section id="end"><h2>おめでとう<br>ございます！！</h2><div id="lead">販売中のスタンプはこちら<svg viewBox="0 0 44 34" aria-hidden="true"><path d="M16 3h12v12h11L22 31 5 15h11z"/></svg></div><div id="shop"></div><div id="btns"><button class="go" id="again">またplayする</button><a id="home" class="go" href="https://yurudarudog-mi.github.io/">総合サイト「ゆるだるの世界」</a></div></section>
 <button id="big"><strong id="bt"></strong><img id="bi" alt=""><span id="bs"></span></button>
 <script>
 {
@@ -146,12 +144,16 @@ function show(c){
 }
 $('big').onclick=()=>{$('big').className='';if(ok===6)finish();else{open=[];lock=false}};
 // 最後のページ。スマホはLINEアプリのスタンプのページ、パソコンはLINE STOREを開く
-const SHOP='37733836';
-const url=/iPhone|iPad|Android/.test(navigator.userAgent)?`https://line.me/R/shop/sticker/detail/${SHOP}`:`https://store.line.me/stickershop/product/${SHOP}/ja`;
-document.querySelectorAll('.link').forEach(e=>e.href=url);
-$('s1').src=BACKS[2];$('s2').src=CARDS[7].s;$('s3').src=BACKS[1];
-function finish(){$('end').className='s';$('end').scrollTop=0}
-$('end').style.backgroundImage=`url(${BACKS[3]})`;
+// [LINE STOREの番号, 年賀状の絵の番号]。番号が '' のものは押せない
+const SHOP=[['38496645',4],['37733836',7],['38214542',13]];
+const url=n=>/iPhone|iPad|Android/.test(navigator.userAgent)?`https://line.me/R/shop/sticker/detail/${n}`:`https://store.line.me/stickershop/product/${n}/ja`;
+$('shop').innerHTML=SHOP.map(([n,c])=>`<a class="k"${n?` href="${url(n)}"`:''}><img src="${CARDS[c].s}" alt="${CARDS[c].t}"><b>発売中</b></a>`).join('');
+// 赤と緑のデザインが交互に出る（どちらが出たかは、このスマホの中に覚えておく）
+let side=0;try{side=+localStorage.getItem('nenga-side')||0}catch{}
+function finish(){
+  $('end').className=side?'s midori':'s';$('end').style.backgroundImage=`url(${BACKS[side?1:0]})`;$('end').scrollTop=0;
+  side=1-side;try{localStorage.setItem('nenga-side',side)}catch{}
+}
 $('again').onclick=start;$('re').onclick=start;start();
 }
 </script></body></html>
