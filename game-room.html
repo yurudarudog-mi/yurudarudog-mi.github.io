@@ -15,13 +15,13 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ゲームの部屋｜mi ✿ ゆるだるの世界</title>
-<meta name="description" content="ゆるだる家とトランプゲーム・太郎の三日間・太郎がわかるかな？・年賀状スタンプ神経衰弱">
+<meta name="description" content="ゆるだる家のトランプゲーム2・ゆるだる家とトランプゲーム・太郎の三日間・太郎がわかるかな？・年賀状スタンプ神経衰弱">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@700&family=LXGW+WenKai+TC:wght@400;700&family=Yomogi&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ゲームの部屋｜mi❁ゆるだるの世界">
-<meta property="og:description" content="ゆるだる家とトランプゲーム・太郎の三日間・太郎がわかるかな？・年賀状スタンプ神経衰弱">
+<meta property="og:description" content="ゆるだる家のトランプゲーム2・ゆるだる家とトランプゲーム・太郎の三日間・太郎がわかるかな？・年賀状スタンプ神経衰弱">
 <meta property="og:url" content="https://yurudarudog-mi.github.io/game-room.html">
 <meta property="og:image" content="https://yurudarudog-mi.github.io/ogp.jpeg">
 <meta property="og:image:width" content="1200">
@@ -72,6 +72,8 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .g b{display:block;padding:11px 6px 12px;text-align:center;font:400 22px/1.3 var(--f-title);-webkit-text-stroke:0}
 body.tc .g b{font-family:var(--f-tc);font-weight:700}
 #games{display:flex;flex-direction:column;gap:16px}
+.g b.hn{white-space:nowrap;font-size:min(22px,4.9vw)}
+.g .new{display:inline-block;margin-right:7px;padding:4px 9px 5px;border-radius:999px;background:#F3A3AC;color:#fff;font:400 14px/1 var(--f-title);letter-spacing:.06em;vertical-align:3px;-webkit-text-stroke:0;box-shadow:0 0 0 2px #fff}
 .back{align-self:center;margin-top:6px;padding:11px 30px;border-radius:999px;background:var(--teal-deep);color:#fff;font-size:17px;-webkit-text-stroke:.5px currentColor;text-decoration:none}
 body.tc .back{font-weight:700;-webkit-text-stroke:0}
 </style>
@@ -92,6 +94,7 @@ body.tc .back{font-weight:700;-webkit-text-stroke:0}
 // ゲームの一覧。新しいゲームは一番上に足す。英語版ができたら en に足すと「English」が自動で出る
 const GAMES = {
   jp:[
+    {t:"ゆるだる家のトランプゲーム2", u:"game/trump-game2.html", i:"game/trump-game2-ogp.jpg"},
     {t:"ゆるだる家とトランプゲーム", u:"game/trump-game.html", i:"game/trump-game-ogp.jpg"},
     {t:"太郎の三日間", u:"game/taro-3days.html", i:"game/taro-3days-ogp.jpg"},
     {t:"太郎がわかるかな？", u:"game/taro-game.html", i:"game/taro-ogp.jpg"},
@@ -104,6 +107,8 @@ const GAMES = {
   ],
   en:[]
 };
+// 上から何個に「NEW」の印をつけるか
+const NEW_COUNT = 2;
 const T = {
   jp:{lang:"ja", tab:"日本", h1:"ゲームの部屋", back:"ゆるだるの世界"},
   tw:{lang:"zh-Hant", tab:"台灣", h1:"遊戲室", back:"悠懶的世界"},
@@ -121,7 +126,7 @@ function render(){
   document.body.classList.toggle("tc", aud==="tw");
   $("h1").textContent = t.h1; $("back").textContent = t.back;
   nav.innerHTML = langs.map(k => `<button type="button" data-aud="${k}" aria-pressed="${k===aud}">${T[k].tab}</button>`).join("");
-  $("games").innerHTML = GAMES[aud].map(g => `<a class="g" href="${g.u}" data-ga="${g.t}"><img src="${g.i}" alt="" width="1200" height="630"><b>${g.t}</b></a>`).join("");
+  $("games").innerHTML = GAMES[aud].map((g,i) => `<a class="g" href="${g.u}" data-ga="${g.t}"><img src="${g.i}" alt="" width="1200" height="630">${i<NEW_COUNT?`<b class="hn"><span class="new">NEW</span>${g.t}</b>`:`<b>${g.t}</b>`}</a>`).join("");
 }
 nav.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
